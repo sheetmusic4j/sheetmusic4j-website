@@ -19,7 +19,7 @@ type = "home"
   </p>
 </div>
 
-**Sheetmusic4J is an open-source Java library that parses MusicXML into Java objects and renders them as native JavaFX music sheet views: no WebView, no browser engine, no JavaScript bridge.**
+**Sheetmusic4J is an open-source Java library that reads and writes MusicXML, MIDI, ABC notation and LilyPond as Java objects and renders them as native JavaFX music sheet views: no WebView, no browser engine, no JavaScript bridge.**
 
 ## Quick start
 
