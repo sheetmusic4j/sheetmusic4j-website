@@ -68,7 +68,7 @@ public class MinimalExample {
 ```java
 import com.sheetmusic4j.core.io.ScoreFile;
 import com.sheetmusic4j.core.model.Score;
-import com.sheetmusic4j.fxviewer.SheetView;
+import com.sheetmusic4j.fxviewer.view.SheetView;
 
 import javafx.application.Application;
 import javafx.scene.Scene;
@@ -110,7 +110,7 @@ For apps that follow along with playback, like [MelodyMatrix](https://melodymatr
 
 ```java
 import com.sheetmusic4j.core.model.MusicElement;
-import com.sheetmusic4j.fxviewer.StripSheetView;
+import com.sheetmusic4j.fxviewer.view.StripSheetView;
 
 import javafx.scene.paint.Color;
 
@@ -137,7 +137,7 @@ stripView.noteHighlights().put(currentNote, Color.web("#f0b010"));
 `NodeSheetView` engraves the score into a JavaFX scene graph instead of a canvas, with one `Group` per note, rest and chord. Every element can take mouse and keyboard events, effects and tooltips, and hover and selection are built in:
 
 ```java
-import com.sheetmusic4j.fxviewer.NodeSheetView;
+import com.sheetmusic4j.fxviewer.view.NodeSheetView;
 
 NodeSheetView nodeView = new NodeSheetView();
 nodeView.setScore(score);
