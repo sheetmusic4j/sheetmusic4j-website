@@ -100,9 +100,9 @@ public class DemoApplication extends Application {
 
 `SheetView` is content-sized: it re-engraves whenever `systemWidth` or `zoom` changes, and reports the resulting size to its parent, so a `ScrollPane` shows scrollbars automatically once the rendered score is bigger than the viewport.
 
-The `fxdemo` module wraps `SheetView` in a standalone application for loading and inspecting MusicXML/MIDI files, with a debug/inspection pane alongside the rendered score:
+The `fxdemo` module wraps `SheetView` in a standalone application for loading and inspecting scores of every supported format, with the PDF next to the file shown beside the rendering, here a MuseScore file and the PDF exported from MuseScore:
 
-![Sheetmusic4J fxdemo application showing a rendered score alongside its inspection pane](/img/sheetmusic4j/screenshot-demo-app.png)
+![Sheetmusic4J fxdemo application showing a MuseScore file (Blues Etude) rendered by Sheetmusic4J next to the PDF exported by MuseScore](/img/sheetmusic4j/screenshot-demo-app-0.1.0.png)
 
 ## Play-Along Rendering with StripSheetView
 
@@ -130,7 +130,7 @@ stripView.noteHighlights().put(currentNote, Color.web("#f0b010"));
 
 `SheetView` supports play-along too: its `cursorTimeProperty()` places a cursor on the system that is playing (shown when `cursorVisibleProperty()` is true), and `revealTimeProperty()` shows only the music that has started, so the page fills in note by note. For a 3D take on the strip view, `FlyOverSheetView` takes the same `setScore` and `setCursorTime` calls.
 
-![Sheetmusic4J FlyOverSheetView: the score in 3D with a glowing ball per voice](/img/sheetmusic4j/flyover-0.0.4.png)
+![Sheetmusic4J FlyOverSheetView: the score in 3D with a glowing ball per voice](/img/sheetmusic4j/flyover-0.1.0.png)
 
 ## Interactive Notes with NodeSheetView
 
@@ -149,7 +149,7 @@ nodeView.selectedElementProperty().addListener((obs, oldElement, newElement) ->
         System.out.println("Selected " + newElement));
 ```
 
-![Sheetmusic4J NodeSheetView in the NodeDemoApp](/img/sheetmusic4j/nodeview-0.0.4.png)
+![Sheetmusic4J NodeSheetView in the NodeDemoApp](/img/sheetmusic4j/nodeview-0.1.0.png)
 
 ## Headless Rendering to an Image
 
@@ -174,7 +174,7 @@ BufferedImage image = HeadlessScoreImage.render(score, 1200);
 ImageIO.write(image, "png", new File("score.png"));
 ```
 
-![A score rendered headlessly to a PNG with HeadlessScoreImage](/img/sheetmusic4j/headless-render-0.0.4.png)
+![A score rendered headlessly to a PNG with HeadlessScoreImage](/img/sheetmusic4j/headless-render-0.1.0.png)
 
 ## Further Reading
 
