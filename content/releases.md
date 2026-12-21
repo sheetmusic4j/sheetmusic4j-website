@@ -4,6 +4,46 @@ description = "Release notes and changelog for the Sheetmusic4J Java library, in
 weight = 10
 +++
 
+## 2026-12-21, 0.1.0
+
+MuseScore import, a much closer match with MuseScore's engraving, and far more complete export to MusicXML, ABC, LilyPond and MIDI. More info and details in [this blog post](/status/2026/20261221-release-0.1.0/).
+
+**Breaking changes**: the `fxviewer` classes moved to new packages (see below), and the layout of nearly every score changes slightly because spacing, beams and system breaks now follow MuseScore.
+
+* **Core**
+  * **MuseScore (new)**: `MuseScoreReader` reads `.mscz` and `.mscx` files, registered as a `ScoreFormat` service so `ScoreFile` handles both extensions. Import only. New package `com.sheetmusic4j.core.musescore`, with `MuseScoreException` extending `ScoreFormatException`. A `.mxl` and a `.mscz` of the same song now render the same way.
+  * **MIDI import** now writes proper notation: chords, voices, ties, beams, triplets, grand staves with a bass clef, key and time signatures, tempo, title and track names, and a final bar line. Parts without a track name are no longer called "Part 1".
+  * **MusicXML**: reads bar lines, repeats, volta endings and system breaks. Parts, bar lines, repeats, endings, clef octaves and tuplet ratios are kept when writing.
+  * **ABC**: several `V:` voices now play together, the clef of the `K:` line is used, a length after a chord (`[CEG]4`) is applied, dynamics, hairpins, text annotations and every lyric verse are read, each source line becomes a system, and a volta stops at its bar line. Far more of a score is kept when writing ABC, now as one tune with voices.
+  * **LilyPond**: common and cut time print as C symbols, and part groups and styled text are written. Parts, voices and markings are kept when writing.
+  * **Guitar Pro**: ties, repeats, alternate endings, bar lines, tempo marks, section names and chord names are imported. A tablature staff shows the fret of every note for guitars and basses. Streams are read without a temporary file.
+  * **MIDI export** writes the title, signatures and staves, and holds tied notes.
+  * `Articulation` gained `TENUTO` and `FERMATA`, plus staccatissimo and marcato.
+  * Round-trip losses per sample and target format are recorded in `core/src/test/resources/roundtrip/losses.csv`, and `RoundTripTest` fails when a new loss appears.
+* **Engraving and render**
+  * Spacing, system breaks and beams follow MuseScore: notes are spaced like MuseScore, the start of a measure and the space between systems have the room of standard engraving, and beams slant along their notes. The default `staffSpacing` is now 65.
+  * The line breaks written in a document are followed, also when its measures fit with a little squeezing. Bars are squeezed instead of leaving a single bar on the last system.
+  * Key and time changes in the middle of a system are printed there. Common and cut time print as symbols.
+  * New or improved drawing of repeat signs, first and second endings, fermata, tenuto, staccatissimo, marcato, hairpins, grace notes (level double beam, flag, slur below), accents (outside the staff, clear of a whole chord) and stacked texts above the staff.
+  * Part names marked as not printed are no longer drawn.
+  * `RenderSurface` has a new default method `fillQuad`. Custom surfaces draw flat beams until they override it.
+  * The JavaFX-free view helpers moved from `fxviewer` to `render`, guarded by a new `ArchitectureTest`.
+* **FX Viewer**
+  * **Packages changed**: `SheetView`, `StripSheetView`, `NodeSheetView` and `FlyOverSheetView` are now in `com.sheetmusic4j.fxviewer.view`, and the JavaFX surfaces in `com.sheetmusic4j.fxviewer.surface`. Update your imports and your `module-info.java` when you `requires` or use these classes.
+  * Fixed the playback cursor at staff system breaks (thanks to [Frozen-210](https://github.com/Frozen-210) for [pull request #10](https://github.com/sheetmusic4j/sheetmusic4j/pull/10)).
+  * The strip's first note comes after an opening repeat barline.
+* **FX Demo**
+  * Opens `.mscz` and `.mscx` files, and compares the single strip in 2D and the 3D view from above with MuseScore.
+  * The demo apps share their score chooser and load messages.
+* **Quality and build**
+  * Scores of every format are compared with MuseScore on both the AWT and JavaFX renderers. The mean similarity of notes and signs for MusicXML went from 43% to 71% and of the full image from 75% to 89%.
+  * CI runs the JavaFX tests headless with JavaFX 26 (`mvn verify -Pheadless-tests`, JDK 24+). The published library keeps Java 21 and its own JavaFX version.
+  * Many Sonar findings cleared and long methods split in the readers, writers and painter.
+
+Thanks to [Frozen-210](https://github.com/Frozen-210) and [FDelporte](https://github.com/FDelporte) for their contributions to this release.
+
+Full differences are listed on [GitHub > compare/v0.0.5...v0.1.0](https://github.com/sheetmusic4j/sheetmusic4j/compare/v0.0.5...v0.1.0)
+
 ## 2026-10-21, 0.0.5
 
 LilyPond import and export, plus engraving improvements for tuplets and clefs. More info and details in [this blog post](/status/2026/20261021-release-0.0.5/).
