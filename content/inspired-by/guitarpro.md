@@ -15,7 +15,7 @@ Unlike [MusicXML](/inspired-by/musicxml/), [MIDI](/inspired-by/midi/), and [ABC]
 The goal of this early support is to find out **how people actually want to use Guitar Pro files** with Sheetmusic4J before investing further:
 
 * Is importing into the `Score` model and rendering it as standard notation enough?
-* Is tablature-specific rendering needed?
+* Is tablature-specific rendering needed? Since 0.1.0, guitars and basses get a tablature staff with the fret of every note, so tell us if that is what you need.
 * Which parts of the format matter most in practice?
 
 If you have a use case, [feedback and sample files on GitHub](https://github.com/sheetmusic4j/sheetmusic4j/issues) are exactly what would help shape where this goes next.
@@ -32,5 +32,16 @@ Score score = ScoreFile.load(Path.of("song.gp"));
 ```
 
 Only the modern `.gp` format (Guitar Pro 7/8) is handled. The older binary formats (`.gp3`, `.gp4`, `.gp5`, `.gpx`) are intentionally not supported, and saving back to Guitar Pro is not supported.
+
+## Tablature
+
+Since 0.1.0, guitars and basses get a tablature staff with the fret of every note below their standard notation. Compare 0.0.5 (left, standard notation only) with 0.1.0 (right). Click an image to enlarge it.
+
+<div class="sm4j-gallery sm4j-gallery--pairs">
+
+![Before, 0.0.5: Stairway To Heaven imported from Guitar Pro, showing only standard notation for the guitar parts](/img/sheetmusic4j/guitarpro-tablature-before-0.1.0.png)
+![After, 0.1.0: Stairway To Heaven imported from Guitar Pro, with a tablature staff of fret numbers below each guitar and bass part](/img/sheetmusic4j/guitarpro-tablature-after-0.1.0.png)
+
+</div>
 
 More info: [guitar-pro.com](https://www.guitar-pro.com/).
